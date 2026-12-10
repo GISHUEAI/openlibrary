@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học liệu mở nội sinh ĐHH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a university library's working desk – calm, exact, institutional, never flashy.
+   IDEA: the page behaves like a library catalogue + publisher's editorial ledger.
+   PICTURE: a live bookshelf – one spine per resource type, height = number of records.
+   COLOUR and TYPE: ĐHH blue field, white ground, saffron shelf accent; Noto Serif titles, Be Vietnam Pro text.
+   LAYOUT: brand bar, sticky tabs, view; overview opens with the shelf band, then ruled panels. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#141a2e,#e8ecf6);--mut:light-dark(#596179,#9ea7bd);--line:light-dark(#dde2ec,#28314a);--card:light-dark(#f4f6fb,#151c2e);--band:light-dark(#0b4a8b,#0a2c55);--blue:light-dark(#0b4a8b,#7fb0ec);--sun:#f2b632;--err:light-dark(#b3261e,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:24px}h3{font-size:18px;font-family:inherit;font-weight:600}
+a{color:var(--blue)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;font-weight:600}
+.logo{width:36px;height:36px;border-radius:8px;background:var(--band);display:grid;place-items:center;flex:none}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.mode{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.mode i{width:8px;height:8px;border-radius:50%;background:#9aa;display:inline-block}
+.mode.live i{background:#2e9d6a}.mode.local i{background:var(--sun)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 max(5vw,16px)}
+.tabs a{padding:14px 14px 12px;text-decoration:none;color:var(--mut);font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--sun)}
+.hero{background:var(--band);color:#fff}
+.hero p{color:#dbe6f5;max-width:62ch;margin:10px 0 0}
+.heroTop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.kpis div{background:var(--band);padding:12px 14px}
+.kpis b{display:block;font:700 clamp(26px,3.2vw,36px)/1.1 "Noto Serif",serif}
+.kpis span{font-size:13px;color:#cfdcf0}
+#shelfFig{margin-top:22px;min-height:230px}
+.sv{fill:#fff;font:600 14px "Be Vietnam Pro",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:#dbe6f5}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.panel{border-top:2px solid var(--ink);padding-top:12px}
+.panel h3{margin-bottom:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{height:10px;background:var(--card);border-radius:5px;overflow:hidden}.bt i{display:block;height:100%;border-radius:5px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0}.list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list button{all:unset;cursor:pointer;font-weight:600;color:var(--ink)}.list button:hover,.list button:focus-visible{text-decoration:underline}
+.meta{color:var(--mut);font-size:13px}
+.empty{color:var(--mut);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;flex:none}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);margin:2px 4px 2px 0}
+.tag.mau{background:var(--sun);color:#3a2a00;border:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}
+.toolbar label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.toolbar .q{flex:1 1 260px}.toolbar label:not(.q){flex:0 1 170px}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--band);border-color:var(--band);color:#fff}
+.btn.warn{color:var(--err);border-color:currentColor}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+td .t{font-weight:600}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--card);border-radius:10px;padding:12px;min-height:200px}
+.col h3{font-size:15px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}.col h3 .pill{white-space:normal;align-items:flex-start}.col h3 .pill i{margin-top:6px}.col h3>span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.cardB{all:unset;display:block;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:14px;width:100%;box-sizing:border-box}
+.cardB:hover{border-color:var(--blue)}.cardB b{display:block;margin:2px 0}
+form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-width:900px}
+form.f label{display:grid;gap:6px;font-size:14px;font-weight:500}
+form.f .full{grid-column:1/-1}
+form.f .hint{font-weight:400;color:var(--mut);font-size:13px}
+.req::after{content:" *";color:var(--err)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}
+.note{background:var(--card);border-left:4px solid var(--sun);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;max-width:900px}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-20px 0 40px rgba(0,0,0,.18);z-index:20;overflow-y:auto;padding:20px 24px 40px;transform:translateX(105%);transition:transform .25s}
+#drawer.on{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(10,20,40,.35);z-index:19;display:none}#scrim.on{display:block}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 12px;font-size:14px;margin:16px 0}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.tl{list-style:none;padding:0;margin:8px 0 16px;border-left:2px solid var(--line)}
+.tl li{padding:4px 0 10px 14px;position:relative;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--c,#999)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.steps li{border-top:2px solid var(--ink);padding-top:10px;font-size:14px}
+.steps li b{display:block;font-size:16px;margin-bottom:4px}
+.steps li b::before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+.sec{margin-top:32px}
+.jk{grid-template-columns:repeat(4,minmax(0,1fr));background:var(--line)}.jk div{background:var(--bg)}.jk span{color:var(--mut)}
+.stk{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bg)}.stk i{display:block;height:100%}
+.csr{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.csr div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+.csr b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:10px 0 0}.legend2 span{display:flex;align-items:center;gap:6px}.legend2 i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.ax{fill:var(--mut);font:12px "Be Vietnam Pro",sans-serif}
+@media(max-width:900px){.g2{grid-template-columns:minmax(0,1fr)}.jk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.heroTop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){form.f{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs a{padding:12px 10px 10px}}
+@media(prefers-reduced-motion:reduce){#drawer{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 4h5v16H4zM10 4h4v16h-4zM15.5 5l4 -1 3 15-4 1z"/></svg></span>
+    <div>Học liệu mở nội sinh – Đại học Huế<small>Thí điểm: Trung tâm Học liệu số (Viện CĐSHL) và Nhà xuất bản Đại học Huế</small></div></div>
+  <div class="mode" id="mode"><i></i><span>Đang kết nối kho dữ liệu…</span></div>
+</div>
+<nav class="tabs scroll" aria-label="Chức năng">
+  <a href="#tong-quan">Tổng quan</a><a href="#kho">Kho học liệu</a><a href="#nop">Nộp học liệu</a><a href="#duyet">Quy trình duyệt</a><a href="#huong-dan">Hướng dẫn</a>
+</nav>
+
+<main>
+<section class="view" id="tong-quan">
+  <div class="band hero"><div class="wrap">
+    <div class="heroTop">
+      <div><h1>Kho học liệu mở nội sinh Đại học Huế</h1>
+        <p>Một nơi để các đơn vị nộp, thẩm định, gắn giấy phép mở và công bố học liệu do giảng viên Đại học Huế biên soạn, bổ sung cho kho tài liệu in và WebOPAC của Trung tâm Học liệu số.</p></div>
+      <div class="kpis">
+        <div><b id="kTotal">0</b><span>Học liệu đã ghi nhận</span></div>
+        <div><b id="kPub">0</b><span>Đã công bố</span></div>
+        <div><b id="kWait">0</b><span>Đang trong quy trình duyệt</span></div>
+        <div><b id="kOpen">–</b><span>Học liệu công bố có giấy phép CC</span></div>
+      </div>
+    </div>
+    <div class="fig" id="shelfFig"><svg id="shelf" role="img" aria-label="Giá sách: số học liệu theo loại"></svg></div>
+    <div class="legend" id="legend"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="grid">
+      <div class="panel"><h3>Theo đơn vị</h3><div id="byDv"></div></div>
+      <div class="panel"><h3>Theo giấy phép</h3><div id="byGp"></div></div>
+      <div class="panel"><h3>Theo trạng thái</h3><div id="byTt"></div></div>
+    </div>
+    <div class="grid sec">
+      <div class="panel" style="grid-column:span 2"><h3>Cần xử lý</h3><ul class="list" id="todo"></ul></div>
+      <div class="panel"><h3>Hoạt động gần đây</h3><ul class="list" id="recent"></ul></div>
+    </div>
+  </div></div>
+  <div class="band" id="lrcBand" hidden style="border-top:1px solid var(--line)"><div class="wrap">
+    <h2 id="lrcTitle">Kho tài liệu Trung tâm Học liệu số</h2>
+    <p class="meta" id="lrcSrc" style="margin:6px 0 16px"></p>
+    <div class="kpis jk" id="lrcKpi"></div>
+    <div class="grid g2 sec">
+      <div class="panel"><h3>Tài liệu theo loại</h3><div class="scroll"><table><thead><tr><th>Loại</th><th style="text-align:right">Nhan đề</th><th style="text-align:right">Bản</th><th style="width:40%">Tỷ trọng nhan đề</th></tr></thead><tbody id="lrcRows"></tbody></table></div></div>
+      <div class="panel"><h3>Tài liệu điện tử</h3><div id="lrcE"></div><p class="note" id="lrcNote" style="margin-top:14px"></p></div>
+    </div>
+  </div></div>
+  <div class="band" id="khcnBand" hidden style="background:var(--card)"><div class="wrap">
+    <h2 id="khcnTitle">Nhiệm vụ KH&amp;CN Đại học Huế</h2>
+    <p class="meta" id="khcnSrc" style="margin:6px 0 16px"></p>
+    <div class="kpis jk" id="khcnKpi"></div>
+    <div class="grid g2 sec">
+      <div class="panel"><h3>Nhiệm vụ theo cấp: năm 2026 và kế hoạch 2027</h3><div id="khcnBars"></div>
+        <p class="legend2"><span><i style="background:var(--blue);opacity:.45"></i>Thực hiện từ 2026</span><span><i style="background:var(--blue)"></i>Kế hoạch từ 2027</span></p></div>
+      <div class="panel"><h3>Chỉ tiêu năm học 2026–2027</h3><div class="scroll"><table><thead><tr><th>Chỉ tiêu</th><th style="text-align:right">Mức</th></tr></thead><tbody id="khcnCt"></tbody></table></div></div>
+    </div>
+    <p class="note sec" id="khcnNote"></p>
+  </div></div>
+  <div class="band" id="josBand" style="background:var(--card)" hidden><div class="wrap">
+    <h2 id="josTitle">Tạp chí Khoa học Đại học Huế</h2>
+    <p class="meta" id="josSrc" style="margin:6px 0 16px"></p>
+    <div class="kpis jk" id="josKpi"></div>
+    <div class="grid g2 sec">
+      <div class="panel"><h3>Giấy phép theo chuyên san</h3><div id="josCs"></div>
+        <p class="legend2"><span><i style="background:#2e9d6a"></i>Có giấy phép CC</span><span><i style="background:#9aa3b5"></i>Bản quyền tạp chí / không ghi</span></p></div>
+      <div class="panel"><h3>Bài báo theo năm xuất bản</h3><div class="fig" style="min-height:280px"><svg id="josYear" role="img" aria-label="Số bài báo theo năm, chia theo chuyên san"></svg></div><p class="legend2" id="josLeg"></p></div>
+    </div>
+    <p class="note sec" id="josNote"></p>
+  </div></div>
+</section>
+
+<section class="view band" id="kho" hidden><div class="wrap">
+  <h2>Kho học liệu</h2>
+  <div class="toolbar">
+    <label class="q">Tìm theo nhan đề, tác giả, từ khóa, mã<input id="fq" type="search" placeholder="VD: GIS, viễn thám, Nguyễn…"></label>
+    <label>Loại<select id="floai"></select></label>
+    <label>Đơn vị<select id="fdv"></select></label>
+    <label>Trạng thái<select id="ftt"></select></label>
+    <label>Giấy phép<select id="fgp"></select></label>
+    <label>Kênh<select id="fkenh"></select></label>
+    <button class="btn" id="csvBtn" type="button">Xuất CSV</button>
+    <button class="btn" id="impBtn" type="button" hidden aria-expanded="false" aria-controls="imp">Nhập hàng loạt</button>
+  </div>
+  <div id="imp" class="note" hidden style="max-width:none;margin-bottom:16px">
+    <h3 style="margin-bottom:8px">Nhập hàng loạt</h3>
+    <p class="meta" style="margin:0 0 10px">Nhận tệp .json (gói thu thập từ HU JOS qua OAI-PMH, hoặc danh sách bản ghi theo các trường của kho) hoặc tệp .csv có dòng tiêu đề như tệp "Xuất CSV". Bản ghi đã có (trùng mã nguồn) chỉ được cập nhật siêu dữ liệu, giữ nguyên mã HLM, trạng thái và lịch sử.</p>
+    <div class="toolbar" style="margin:0">
+      <label style="flex:1 1 260px">Tệp dữ liệu<input type="file" id="impFile" accept=".json,.csv,application/json,text/csv"></label>
+      <label style="flex:1 1 260px">Hoặc dán dữ liệu (Ctrl+V)<textarea id="impPaste" rows="2" style="min-height:44px" placeholder="Dán nội dung JSON hoặc CSV vào đây"></textarea></label>
+      <label style="flex:0 1 220px">Trạng thái khi nhập<select id="impTt"><option value="rasoat">Rà soát bản quyền & metadata</option><option value="congbo">Đã công bố</option><option value="nhap">Nháp</option></select></label>
+      <button class="btn pri" id="impGo" type="button" disabled>Bắt đầu nhập</button>
+      <button class="btn" id="impStop" type="button" hidden>Dừng</button>
+    </div>
+    <p id="impMsg" style="margin:10px 0 6px;font-size:14px"></p>
+    <div class="bt" id="impBar" hidden><i style="width:0;background:var(--blue)"></i></div>
+  </div>
+  <p class="meta" id="resCount"></p>
+  <table class="stack"><thead><tr><th>Mã</th><th>Nhan đề – tác giả</th><th>Loại</th><th>Đơn vị</th><th>Năm</th><th>Giấy phép</th><th>Trạng thái</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="empty" id="noRows" hidden>Không có học liệu khớp bộ lọc.</p>
+  <p style="text-align:center;margin-top:16px"><button class="btn" id="moreBtn" type="button" hidden>Xem thêm</button></p>
+</div></section>
+
+<section class="view band" id="nop" hidden><div class="wrap">
+  <h2 id="fTitle">Nộp học liệu mới</h2>
+  <p class="meta" style="margin:6px 0 18px">Các trường đánh dấu * là bắt buộc khi gửi thẩm định. Tệp học liệu lưu trên kho của đơn vị (Google Drive, OneDrive, DSpace, LMS…) – ở đây chỉ ghi liên kết và siêu dữ liệu.</p>
+  <p class="note" id="roNote" hidden>Bạn đang có quyền Xem nên chưa thể nộp hoặc sửa. Đề nghị Trung tâm Học liệu số cấp quyền Contributor.</p>
+  <form class="f" id="f" autocomplete="off">
+    <label class="full"><span class="req">Nhan đề học liệu</span><input name="tieuDe" required maxlength="300"></label>
+    <label><span class="req">Tác giả / nhóm tác giả</span><input name="tacGia" required maxlength="300" placeholder="Ngăn cách bằng dấu ;"></label>
+    <label><span class="req">Đơn vị chủ quản</span><input name="donVi" required list="dvList" maxlength="160"><datalist id="dvList"></datalist></label>
+    <label><span class="req">Loại học liệu</span><select name="loai" required></select></label>
+    <label>Lĩnh vực / ngành<input name="linhVuc" maxlength="160" placeholder="VD: Địa lý tự nhiên, Công nghệ thông tin"></label>
+    <label>Năm xuất bản / hoàn thành<input name="nam" type="number" min="1950" max="2100" inputmode="numeric"></label>
+    <label>Ngôn ngữ<select name="ngonNgu"><option>Tiếng Việt</option><option>Tiếng Anh</option><option>Song ngữ Việt – Anh</option><option>Khác</option></select></label>
+    <label><span class="req">Giấy phép</span><select name="giayPhep" required></select><span class="hint">Khuyến nghị CC BY 4.0 hoặc CC BY-SA 4.0 cho học liệu mở.</span></label>
+    <label>Mức truy cập<select name="truyCap"></select></label>
+    <label>Định dạng<input name="dinhDang" maxlength="80" placeholder="PDF, DOCX, MP4, SCORM, H5P…"></label>
+    <label>Kênh hình thành<select name="kenh"></select><span class="hint">Ấn phẩm của NXB ĐHH ghi thêm ISBN.</span></label>
+    <label>ISBN / số quyết định xuất bản<input name="isbn" maxlength="80"></label>
+    <label>Ký hiệu kho / mã WebOPAC<input name="opac" maxlength="120" placeholder="Nếu đã có bản in tại Trung tâm"></label>
+    <label>Cấp đề tài<select name="capDT"><option value="">— Không phải đề tài —</option><option>Quốc gia</option><option>Bộ</option><option>Tỉnh/Thành phố</option><option>Đại học Huế</option><option>Cơ sở (trường, khoa, viện)</option><option>Sinh viên</option></select></label>
+    <label>Mã đề tài<input name="maDT" maxlength="60" placeholder="VD: DHH2026-…, B2026-…"></label>
+    <label>DOI<input name="doi" maxlength="120" placeholder="VD: 10.26459/…"><span class="hint">Bài báo HU JOS dùng tiền tố 10.26459.</span></label>
+    <label class="full"><span class="req">Liên kết tới tệp học liệu</span><input name="lienKet" type="url" required placeholder="https://"></label>
+    <label class="full">Từ khóa<input name="tuKhoa" maxlength="300" placeholder="Ngăn cách bằng dấu phẩy"></label>
+    <label class="full">Tóm tắt<textarea name="tomTat" maxlength="3000"></textarea></label>
+    <div class="actions">
+      <button class="btn pri" name="act" value="gui">Gửi thẩm định</button>
+      <button class="btn" name="act" value="luu" formnovalidate>Lưu</button>
+      <button class="btn" type="button" id="cancelEdit" hidden>Hủy sửa</button>
+    </div>
+  </form>
+</div></section>
+
+<section class="view band" id="duyet" hidden><div class="wrap">
+  <h2>Quy trình duyệt</h2>
+  <p class="meta" style="margin:6px 0 16px">Nhấn vào một học liệu để xem, ghi ý kiến và chuyển bước. Chỉ Biên tập viên (Editor) của Trung tâm mới chuyển được các bước thẩm định và công bố.</p>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="view band" id="huong-dan" hidden><div class="wrap">
+  <h2>Đơn vị thí điểm</h2>
+  <div class="grid sec" style="margin-top:16px">
+    <div class="panel"><h3>Trung tâm Học liệu số – Viện Chuyển đổi số và Học liệu</h3>
+      <p style="font-size:14px;margin:0 0 8px">Tiền thân là Trung tâm Học liệu thành lập năm 2002 với tài trợ của Atlantic Philanthropies. Nhiệm vụ: cung cấp tài liệu in, tài liệu điện tử và dịch vụ thông tin cho người học, viên chức Đại học Huế; liên kết thư viện các trường thành viên.</p>
+      <div class="bar"><span class="bl">Tổng nhan đề</span><span class="bt"><i style="width:100%;background:var(--blue)"></i></span><b>25.690</b></div>
+      <div class="bar"><span class="bl">Sách</span><span class="bt"><i style="width:74.8%;background:var(--blue)"></i></span><b>19.204</b></div>
+      <div class="bar"><span class="bl">Luận văn</span><span class="bt"><i style="width:19.7%;background:var(--sun)"></i></span><b>5.053</b></div>
+      <div class="bar"><span class="bl">Tài liệu nghe nhìn</span><span class="bt"><i style="width:3%;background:var(--blue)"></i></span><b>769</b></div>
+      <div class="bar"><span class="bl">Báo, tạp chí</span><span class="bt"><i style="width:2.4%;background:var(--blue)"></i></span><b>608</b></div>
+      <div class="bar"><span class="bl">Bản đồ</span><span class="bt"><i style="width:.4%;background:var(--blue)"></i></span><b>48</b></div>
+      <p class="meta">Tài liệu điện tử: 19 CSDL, 12 tạp chí, 6 sách điện tử; bộ sưu tập số văn hóa – lịch sử Huế và đa phương tiện chuyên ngành Y.</p>
+      <p class="meta">Tầng 2, 20 Lê Lợi, P. Thuận Hóa, TP. Huế · <span style="white-space:nowrap">0234 3829984</span> · trungtamhoclieu@hueuni.edu.vn · T2–T6 7h30–20h30, T7 7h30–17h00</p>
+      <p style="font-size:14px"><a href="https://lrc.hueuni.edu.vn/" target="_blank" rel="noopener">lrc.hueuni.edu.vn</a> · <a href="http://webopac-lrc.hueuni.edu.vn/" target="_blank" rel="noopener">WebOPAC</a></p></div>
+    <div class="panel"><h3>Nhà xuất bản Đại học Huế</h3>
+      <p style="font-size:14px;margin:0 0 8px">Xuất bản và phát hành ấn phẩm học thuật của Đại học Huế:</p>
+      <ul class="list"><li>Sách giáo trình</li><li>Sách tham khảo, chuyên khảo, tài liệu học tập</li><li>Sách giáo khoa; sách tham khảo bổ trợ giáo dục phổ thông</li><li>Sách tiếng Anh và sách khác</li></ul>
+      <p class="meta">Số 7 Hà Nội, TP. Huế · <span style="white-space:nowrap">0234 3834486</span> · <span style="white-space:nowrap">0234 3837838</span> · nxbdhhue@hueuni.edu.vn</p>
+      <p style="font-size:14px"><a href="https://huph.hueuni.edu.vn/" target="_blank" rel="noopener">huph.hueuni.edu.vn</a></p></div>
+    <div class="panel"><h3>Vai trò trong kho học liệu mở</h3><ul class="list">
+      <li><b>Trung tâm Học liệu số</b>: tiếp nhận hồ sơ, chuẩn hóa siêu dữ liệu, lưu trữ, công bố, đối chiếu với WebOPAC.</li>
+      <li><b>NXB Đại học Huế</b>: biên tập, rà soát bản quyền với giáo trình, sách chuyên khảo; ghi ISBN và quyết định xuất bản.</li>
+      <li><b>Các trường, khoa</b>: đầu mối nộp học liệu của giảng viên.</li></ul>
+      <p class="note" style="margin-top:12px">Website Trung tâm hiện có OPAC, tài liệu điện tử và bộ sưu tập số nhưng chưa có mục riêng cho học liệu mở hay tài liệu nội sinh. Kho này lấp khoảng trống đó; 5.053 luận văn đang lưu là nguồn ưu tiên để số hóa và mở.</p></div>
+  </div>
+  <h2 class="sec">Nguồn liên thông: Tạp chí Khoa học Đại học Huế (HU JOS)</h2>
+  <p style="max-width:70ch;font-size:15px">Tạp chí truy cập mở, phản biện kín hai chiều, do Đại học Huế quản lý, chạy trên Open Journal Systems với 6 chuyên san. Mỗi chuyên san có cổng OAI-PMH, nên siêu dữ liệu bài báo có thể thu thập tự động vào kho theo chuẩn Dublin Core, đi luồng rút gọn "Đã phản biện tại nguồn → rà soát" rồi công bố.</p>
+  <div class="scroll"><table class="stack" style="margin-top:12px"><thead><tr><th>Chuyên san</th><th>ISSN in</th><th>ISSN online</th><th>Cổng OAI-PMH</th></tr></thead><tbody>
+    <tr><td>Natural Science</td><td class="n">1859-1388</td><td class="n">2615-9678</td><td><code>/index.php/hujos-ns/oai</code></td></tr>
+    <tr><td>Techniques and Technology</td><td class="n">2588-1175</td><td class="n">2615-9732</td><td><code>/index.php/hujos-tt/oai</code></td></tr>
+    <tr><td>Agriculture and Rural Development</td><td class="n">2588-1191</td><td class="n">2615-9708</td><td><code>/index.php/hujos-ard/oai</code></td></tr>
+    <tr><td>Earth Science and Environment</td><td class="n">2588-1183</td><td class="n">2615-9694</td><td><code>/index.php/hujos-ese/oai</code></td></tr>
+    <tr><td>Economics and Development</td><td class="n">2588-1205</td><td class="n">2615-9716</td><td><code>/index.php/hujos-ed/oai</code></td></tr>
+    <tr><td>Social Sciences and Humanities</td><td class="n">2588-1213</td><td class="n">2615-9724</td><td><code>/index.php/hujos-ssh/oai</code></td></tr>
+  </tbody></table></div>
+  <p class="meta">Tiền tố DOI 10.26459. Lập chỉ mục được nêu: ACI, DOAJ, Crossref, BASE, PKP Index, Google Scholar. Website tạp chí chưa nêu rõ giấy phép Creative Commons: cần xác nhận với Tòa soạn (03 Lê Lợi, TP. Huế · <span style="white-space:nowrap">0234 3845658</span> · tckh_dhh@hueuni.edu.vn) trước khi gắn giấy phép cho bài báo thu thập về.</p>
+  <p class="meta">Số liệu và liên hệ lấy từ lrc.hueuni.edu.vn, huph.hueuni.edu.vn và jos.hueuni.edu.vn, truy cập 30/11/2026.</p>
+
+  <h2 class="sec">Quy trình thí điểm</h2>
+  <ol class="steps sec" style="margin-top:16px">
+    <li><b>Nộp</b>Tác giả hoặc đầu mối đơn vị nhập siêu dữ liệu, chọn kênh, giấy phép và gắn liên kết tệp.</li>
+    <li><b>Tiếp nhận</b>Trung tâm Học liệu số kiểm tra hồ sơ đủ thành phần, trả lại nếu thiếu.</li>
+    <li><b>Thẩm định chuyên môn</b>Chuyên gia/hội đồng đánh giá nội dung; với ấn phẩm xuất bản, NXB Đại học Huế phối hợp biên tập.</li>
+    <li><b>Rà soát bản quyền & metadata</b>NXB kiểm tra quyền tác giả, ISBN; Trung tâm chuẩn hóa siêu dữ liệu, gắn ký hiệu WebOPAC nếu có bản in.</li>
+    <li><b>Công bố</b>Học liệu được công khai theo mức truy cập, có mã HLM để trích dẫn.</li>
+    <li><b>Theo dõi & cải tiến</b>Thu hồi để rà soát khi có phản hồi; tổng hợp số liệu định kỳ.</li>
+  </ol>
+  <div class="grid sec">
+    <div class="panel"><h3>Phân quyền đề xuất</h3><ul class="list">
+      <li><b>Chủ sở hữu / Editor</b> – cán bộ Trung tâm Học liệu số và NXB Đại học Huế: chuyển bước, công bố, xóa.</li>
+      <li><b>Contributor</b> – tác giả, đầu mối đơn vị: nộp, sửa nháp, nộp lại.</li>
+      <li><b>Viewer</b> – cán bộ, người học: tra cứu kho.</li></ul>
+      <p class="meta">Cấp quyền trong nút Chia sẻ của trang.</p></div>
+    <div class="panel"><h3>Chuẩn siêu dữ liệu (Dublin Core)</h3><table><tbody>
+      <tr><td>Nhan đề</td><td>dc.title</td></tr><tr><td>Tác giả</td><td>dc.creator</td></tr><tr><td>Đơn vị</td><td>dc.publisher</td></tr>
+      <tr><td>Lĩnh vực, từ khóa</td><td>dc.subject</td></tr><tr><td>Tóm tắt</td><td>dc.description</td></tr><tr><td>Năm</td><td>dc.date</td></tr>
+      <tr><td>Loại, định dạng</td><td>dc.type, dc.format</td></tr><tr><td>Ngôn ngữ</td><td>dc.language</td></tr><tr><td>Giấy phép</td><td>dc.rights</td></tr><tr><td>Mã HLM, ISBN, DOI, liên kết</td><td>dc.identifier</td></tr><tr><td>Kênh, ký hiệu kho</td><td>dc.source</td></tr><tr><td>Cấp, mã đề tài</td><td>dc.relation</td></tr></tbody></table>
+      <p class="meta">Tệp CSV xuất ra dùng được để nhập vào DSpace hoặc Moodle sau này.</p></div>
+    <div class="panel"><h3>Chỉ số theo dõi thí điểm (gợi ý)</h3><ul class="list">
+      <li>Số học liệu nộp / công bố theo tháng và theo đơn vị</li>
+      <li>Thời gian trung bình từ nộp đến công bố</li>
+      <li>Tỷ lệ học liệu công bố có giấy phép CC</li>
+      <li>Tỷ lệ hồ sơ phải chỉnh sửa – chỉ báo chất lượng đầu vào</li>
+      <li>Mức độ đầy đủ siêu dữ liệu</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="band" style="border-top:1px solid var(--line);font-size:14px;color:var(--mut)"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
+  <span>Viện Chuyển đổi số và Học liệu – Đại học Huế · 20 Lê Lợi, P. Thuận Hóa, TP. Huế</span>
+  <span><a href="https://lrc.hueuni.edu.vn/" target="_blank" rel="noopener">Trung tâm Học liệu số</a> · <a href="http://webopac-lrc.hueuni.edu.vn/" target="_blank" rel="noopener">WebOPAC</a> · <a href="https://huph.hueuni.edu.vn/" target="_blank" rel="noopener">NXB Đại học Huế</a> · <a href="https://jos.hueuni.edu.vn/" target="_blank" rel="noopener">HU JOS</a> · <a href="https://hueuni.edu.vn/" target="_blank" rel="noopener">Đại học Huế</a></span>
+</div></footer>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Chi tiết học liệu" aria-hidden="true"></aside>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
+const LOAI=[['giao-trinh','Giáo trình','#2f74c0'],['tai-lieu','Sách chuyên khảo, tham khảo','#8e4fa6'],['bai-giang','Bài giảng','#7fb0ec'],['video','Video, đa phương tiện','#d9693a'],['elearning','Học phần e-learning','#2a9d8f'],['ngan-hang','Ngân hàng câu hỏi','#f2b632'],['bao-cao-dt','Báo cáo đề tài KH&CN','#9b7fe0'],['bai-bao','Bài báo khoa học','#5fc3e4'],['luan-van','Luận văn, luận án','#e8e1cf'],['so-hoa','Tài liệu số hóa','#b0705a'],['du-lieu','Bộ dữ liệu, bản đồ','#c9d3e0'],['khac','Khác','#c4577f']];
+const KENH=['NXB Đại học Huế (có ISBN)','Tạp chí Khoa học Đại học Huế (HU JOS)','Tài liệu nội bộ của đơn vị','Số hóa từ kho in Trung tâm Học liệu số','Luận văn, luận án','Kết quả đề tài khoa học','Khác'];
+const LMAP=Object.fromEntries(LOAI.map(l=>[l[0],l]));
+const TT={nhap:['Nháp','#8a93a6'],cho:['Chờ tiếp nhận','#d39b00'],thamdinh:['Thẩm định chuyên môn','#2f74c0'],rasoat:['Rà soát bản quyền & metadata','#8e4fa6'],cansua:['Yêu cầu chỉnh sửa','#d9693a'],congbo:['Đã công bố','#2e9d6a'],tuchoi:['Từ chối','#c0392b']};
+const ORDER=['nhap','cho','thamdinh','rasoat','cansua','congbo','tuchoi'];
+const GP=['CC BY 4.0','CC BY-SA 4.0','CC BY-NC 4.0','CC BY-NC-SA 4.0','CC BY-ND 4.0','CC BY-NC-ND 4.0','CC0','Nội bộ ĐHH (chưa mở)'];
+const TC=['Công khai','Trong Đại học Huế','Hạn chế'];
+const DV=['Trung tâm Học liệu số – Viện CĐSHL','Nhà xuất bản Đại học Huế','Trường Đại học Khoa học','Trường Đại học Sư phạm','Trường Đại học Y – Dược','Trường Đại học Nông Lâm','Trường Đại học Kinh tế','Trường Đại học Ngoại ngữ','Trường Đại học Nghệ thuật','Trường Đại học Luật','Trường Du lịch','Khoa Kỹ thuật và Công nghệ','Khoa Quốc tế','Khoa Giáo dục Thể chất','Phân hiệu ĐHH tại Quảng Trị','Viện Chuyển đổi số và Học liệu'];
+const NEXT={nhap:[['cho','Gửi thẩm định',0]],cho:[['thamdinh','Tiếp nhận, chuyển thẩm định',1],['rasoat','Đã phản biện tại nguồn → rà soát',1],['cansua','Trả lại để bổ sung',1]],thamdinh:[['rasoat','Đạt chuyên môn',1],['cansua','Yêu cầu chỉnh sửa',1],['tuchoi','Từ chối',1]],rasoat:[['congbo','Công bố',1],['cansua','Yêu cầu chỉnh sửa',1]],cansua:[['cho','Nộp lại',0]],congbo:[['rasoat','Thu hồi để rà soát',1]],tuchoi:[['nhap','Mở lại thành nháp',1]]};
+const S={lim:100,items:[],db:null,col:null,user:null,admin:false,write:true,me:null,names:{},sel:null,edit:null,dl:null,live:false};
+const fmt=t=>t?new Date(t).toLocaleDateString('vi-VN'):'—';
+const who=id=>!id?'Hệ thống':id===S.me?'Bạn':(S.names[id]||'Thành viên');
+const pill=t=>{const x=TT[t]||['—','#999'];return `<span class="pill"><i style="background:${x[1]}"></i>${x[0]}</span>`};
+const isCC=g=>/^CC/.test(g||'');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function setMode(cls,txt){const m=$('#mode');m.className='mode '+cls;m.querySelector('span').textContent=txt}
+
+/* options */
+const opt=(arr,all)=>(all?`<option value="">${all}</option>`:'')+arr.map(a=>Array.isArray(a)?`<option value="${esc(a[0])}">${esc(a[1])}</option>`:`<option>${esc(a)}</option>`).join('');
+$('#floai').innerHTML=opt(LOAI,'Tất cả');$('#ftt').innerHTML=opt(ORDER.map(k=>[k,TT[k][0]]),'Tất cả');$('#fgp').innerHTML=opt(GP,'Tất cả');
+$('#fkenh').innerHTML=opt(KENH,'Tất cả');$('[name=kenh]').innerHTML=opt(KENH);
+$('[name=loai]').innerHTML=opt(LOAI);$('[name=giayPhep]').innerHTML=opt(GP);$('[name=truyCap]').innerHTML=opt(TC);
+$('#legend').innerHTML=LOAI.map(l=>`<span><i style="background:${l[2]}"></i>${l[1]}</span>`).join('');
+
+/* shelf */
+const shelf=$('#shelf');
+function drawShelf(){const W=shelf.clientWidth,H=shelf.clientHeight;if(!W||!H)return;
+  const c={};for(const l of LOAI)c[l[0]]=0;for(const i of S.items)if(i.loai in c)c[i.loai]++;
+  const max=Math.max(1,...Object.values(c)),n=LOAI.length,gap=Math.max(6,W*.014),sw=Math.min(96,(W-gap*(n+1))/n),x0=(W-(n*sw+(n-1)*gap))/2,base=H-20;
+  let g='';LOAI.forEach(([k,,col],i)=>{const v=c[k],h=Math.max(30,(base-40)*(.22+.78*v/max)),x=x0+i*(sw+gap),y=base-h;
+    g+=`<rect x="${x}" y="${y}" width="${sw}" height="${h}" rx="3" fill="${col}"/><rect x="${x}" y="${y}" width="${sw*.14}" height="${h}" fill="#000" opacity=".16"/><rect x="${x+sw*.86}" y="${y}" width="${sw*.14}" height="${h}" fill="#fff" opacity=".14"/>`+
+    `<rect x="${x+sw*.2}" y="${y+Math.min(16,h*.12)}" width="${sw*.6}" height="${Math.min(18,h*.14)}" rx="2" fill="#fff" opacity=".8"/><rect x="${x}" y="${base-14}" width="${sw}" height="3" fill="#fff" opacity=".35"/>`+
+    `<text class="sv" x="${x+sw/2}" y="${y-9}" text-anchor="middle">${v}</text>`});
+  shelf.innerHTML=g+`<rect x="0" y="${base}" width="${W}" height="9" fill="#d9c49a"/><rect x="0" y="${base+9}" width="${W}" height="9" fill="#000" opacity=".25"/>`}
+const ro=new ResizeObserver(drawShelf);ro.observe(shelf);
+
+/* stats */
+function count(list,f){const m={};for(const i of list){const k=f(i)||'—';m[k]=(m[k]||0)+1}return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function bars(en,col,lab){if(!en.length)return '<p class="empty">Chưa có dữ liệu.</p>';const max=Math.max(...en.map(e=>e[1]));
+  return en.map(([k,v])=>`<div class="bar"><span class="bl" title="${esc(lab?lab(k):k)}">${esc(lab?lab(k):k)}</span><span class="bt"><i style="width:${v/max*100}%;background:${col(k)}"></i></span><b>${v}</b></div>`).join('')}
+function renderStats(){const it=S.items,pub=it.filter(i=>i.trangThai==='congbo'),wait=it.filter(i=>['cho','thamdinh','rasoat'].includes(i.trangThai));
+  $('#kTotal').textContent=it.length;$('#kPub').textContent=pub.length;$('#kWait').textContent=wait.length;
+  $('#kOpen').textContent=pub.length?Math.round(pub.filter(i=>isCC(i.giayPhep)).length/pub.length*100)+'%':'–';
+  $('#byDv').innerHTML=bars(count(it,i=>i.donVi).slice(0,8),()=>'var(--blue)');
+  $('#byGp').innerHTML=bars(count(it,i=>i.giayPhep),k=>isCC(k)?'#2e9d6a':'#8a93a6');
+  $('#byTt').innerHTML=bars(ORDER.map(k=>[k,it.filter(i=>i.trangThai===k).length]).filter(e=>e[1]),k=>TT[k][1],k=>TT[k][0]);
+  const todo=it.filter(i=>['cho','thamdinh','rasoat','cansua'].includes(i.trangThai)).sort((a,b)=>(a.capNhat||0)-(b.capNhat||0)).slice(0,8);
+  $('#todo').innerHTML=todo.length?todo.map(i=>`<li><button data-open="${esc(i.id)}">${esc(i.tieuDe)}</button><div class="meta">${esc(i.ma)} · ${esc(i.donVi)} · ${pill(i.trangThai)} · cập nhật ${fmt(i.capNhat)}</div></li>`).join(''):'<li class="empty">Không có hồ sơ đang chờ.</li>';
+  const ev=it.flatMap(i=>(i.lichSu||[]).map(h=>({...h,id:i.id,t:i.tieuDe}))).sort((a,b)=>b.luc-a.luc).slice(0,8);
+  $('#recent').innerHTML=ev.length?ev.map(e=>`<li><button data-open="${esc(e.id)}">${esc(e.t)}</button><div class="meta">${esc(who(e.boi))} → ${TT[e.tt]?.[0]||''} · ${fmt(e.luc)}</div></li>`).join(''):'<li class="empty">Chưa có hoạt động.</li>';
+  drawShelf()}
+
+/* catalogue */
+const F={q:'',loai:'',dv:'',tt:'',gp:'',kenh:''};
+function filtered(){const q=norm(F.q);return S.items.filter(i=>(!F.loai||i.loai===F.loai)&&(!F.kenh||i.kenh===F.kenh)&&(!F.dv||i.donVi===F.dv)&&(!F.tt||i.trangThai===F.tt)&&(!F.gp||i.giayPhep===F.gp)&&
+  (!q||norm([i.ma,i.tieuDe,i.tacGia,i.linhVuc,i.isbn,i.opac,i.doi,i.maDT,(i.tuKhoa||[]).join(' '),i.tomTat].join(' ')).includes(q))).sort((a,b)=>String(b.ma).localeCompare(String(a.ma)))}
+function renderKho(){const dvs=[...new Set([...DV,...S.items.map(i=>i.donVi).filter(Boolean)])];
+  const cur=$('#fdv').value;$('#fdv').innerHTML=opt(dvs,'Tất cả');$('#fdv').value=cur;$('#dvList').innerHTML=dvs.map(d=>`<option value="${esc(d)}">`).join('');
+  const r=filtered();$('#resCount').textContent=`${nf(r.length)} / ${nf(S.items.length)} học liệu`+(r.length>S.lim?` · đang hiện ${nf(S.lim)} bản ghi đầu`:'');$('#noRows').hidden=!!r.length;
+  $('#moreBtn').hidden=r.length<=S.lim;
+  $('#rows').innerHTML=r.slice(0,S.lim).map(i=>`<tr data-open="${esc(i.id)}"><td class="n">${esc(i.ma)}</td><td><div class="t">${esc(i.tieuDe)} ${i.mau?'<span class="tag mau">Mẫu</span>':''}</div><div class="meta">${esc(i.tacGia)}</div></td><td>${esc(LMAP[i.loai]?.[1]||'')}</td><td>${esc(i.donVi)}</td><td class="n">${esc(i.nam||'')}</td><td class="n">${esc(i.giayPhep)}</td><td>${pill(i.trangThai)}</td></tr>`).join('')}
+
+/* board */
+function renderBoard(){$('#board').innerHTML=ORDER.map(k=>{const l=S.items.filter(i=>i.trangThai===k).sort((a,b)=>(b.capNhat||0)-(a.capNhat||0));
+  return `<div class="col"><h3><span>${pill(k)}</span><span>${l.length}</span></h3>${l.map(i=>`<button class="cardB" data-open="${esc(i.id)}"><span class="meta">${esc(i.ma)}</span><b>${esc(i.tieuDe)}</b><span class="meta">${esc(i.donVi)} · ${fmt(i.capNhat)}</span></button>`).join('')||'<p class="empty">Trống</p>'}</div>`}).join('')}
+
+/* detail drawer */
+const canChange=i=>S.write&&(S.admin||i.nguoiNop===S.me||!S.live);
+function renderDetail(){const d=$('#drawer'),i=S.items.find(x=>x.id===S.sel);if(!i){d.classList.remove('on');$('#scrim').classList.remove('on');d.setAttribute('aria-hidden','true');return}
+  const acts=(NEXT[i.trangThai]||[]).filter(a=>a[2]?S.admin:canChange(i));
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
+  const link=/^https?:\/\//i.test(i.lienKet||'')?`<a href="${esc(i.lienKet)}" target="_blank" rel="noopener">${esc(i.lienKet)}</a>`:esc(i.lienKet);
+  d.innerHTML=`<div class="dh"><span class="meta">${esc(i.ma)}</span><button class="btn" id="dClose" type="button">Đóng</button></div>
+  <h2>${esc(i.tieuDe)}</h2><p style="margin:8px 0 0">${pill(i.trangThai)} ${i.mau?'<span class="tag mau">Dữ liệu mẫu</span>':''}</p>
+  <dl>${row('Tác giả',esc(i.tacGia))}${row('Đơn vị',esc(i.donVi))}${row('Loại',esc(LMAP[i.loai]?.[1]))}${row('Lĩnh vực',esc(i.linhVuc))}${row('Năm',esc(i.nam))}${row('Ngôn ngữ',esc(i.ngonNgu))}${row('Giấy phép',esc(i.giayPhep))}${row('Truy cập',esc(i.truyCap))}${row('Định dạng',esc(i.dinhDang))}${row('Kênh',esc(i.kenh))}${row('Cấp đề tài',esc(i.capDT))}${row('Mã đề tài',esc(i.maDT))}${row('Nguồn',esc(i.trichDan))}${row('ISBN / QĐ',esc(i.isbn))}${row('Ký hiệu kho',esc(i.opac))}${row('DOI',/^10\.\d{4,9}\/\S+$/.test(i.doi||'')?`<a href="https://doi.org/${esc(i.doi)}" target="_blank" rel="noopener">${esc(i.doi)}</a>`:esc(i.doi))}${row('Liên kết',link)}${row('Người nộp',esc(who(i.nguoiNop)))}${row('Ngày tạo',fmt(i.taoLuc))}</dl>
+  ${(i.tuKhoa||[]).length?`<p>${i.tuKhoa.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}
+  ${i.tomTat?`<h3 style="margin-top:14px">Tóm tắt</h3><p style="white-space:pre-line">${esc(i.tomTat)}</p>`:''}
+  <h3 style="margin-top:18px">Lịch sử xử lý</h3><ol class="tl">${(i.lichSu||[]).slice().reverse().map(h=>`<li style="--c:${TT[h.tt]?.[1]||'#999'}"><b>${TT[h.tt]?.[0]||''}</b> · <span class="meta">${esc(who(h.boi))}, ${new Date(h.luc).toLocaleString('vi-VN')}</span>${h.ghiChu?`<div>${esc(h.ghiChu)}</div>`:''}</li>`).join('')||'<li>Chưa có.</li>'}</ol>
+  ${acts.length?`<h3>Xử lý</h3><label style="display:grid;gap:6px;font-size:14px;margin:8px 0 10px">Ý kiến kèm theo (ghi vào lịch sử)<textarea id="dNote" maxlength="1500"></textarea></label><div class="actions">${acts.map(a=>`<button class="btn ${a[0]==='congbo'||a[0]==='cho'||a[0]==='thamdinh'||a[0]==='rasoat'?'pri':''}" data-move="${a[0]}" type="button">${a[1]}</button>`).join('')}</div>`:''}
+  <div class="actions" style="margin-top:20px">${canChange(i)&&(S.admin||['nhap','cansua'].includes(i.trangThai))?'<button class="btn" id="dEdit" type="button">Sửa thông tin</button>':''}${S.admin||!S.live?'<button class="btn warn" id="dDel" type="button">Xóa</button>':''}</div>`;
+  d.classList.add('on');$('#scrim').classList.add('on');d.setAttribute('aria-hidden','false')}
+function openDetail(id){S.sel=id;renderDetail();$('#dClose')?.focus()}
+function closeDetail(){S.sel=null;renderDetail()}
+
+/* persistence */
+const clean=o=>JSON.parse(JSON.stringify(o));
+async function save(it){if(S.col){await S.col.doc(it.id).set(clean(it))}else{const k=S.items.findIndex(x=>x.id===it.id);k<0?S.items.push(it):S.items[k]=it;renderAll()}}
+async function removeItem(id){if(S.col)await S.col.doc(id).delete();else{S.items=S.items.filter(x=>x.id!==id);renderAll()}}
+const fail=e=>{console.warn(e);if(e?.code==='invalid_argument'){S.write=false;applyRO();toast('Bạn chưa có quyền ghi dữ liệu.')}else if(e?.code==='quota_exceeded')toast('Kho đã đầy, cần xóa bớt bản ghi.');else toast('Không lưu được, vui lòng thử lại.')};
+function nextMa(){const y=new Date().getFullYear();let m=0;for(const i of S.items){const r=/^HLM-(\d{4})-(\d+)$/.exec(i.ma||'');if(r&&+r[1]===y)m=Math.max(m,+r[2])}return `HLM-${y}-${String(m+1).padStart(4,'0')}`}
+async function move(id,to){const i=S.items.find(x=>x.id===id);if(!i)return;const note=($('#dNote')?.value||'').trim();
+  if(['cansua','tuchoi'].includes(to)&&!note){toast('Vui lòng ghi rõ lý do.');$('#dNote')?.focus();return}
+  try{await save({...clean(i),trangThai:to,capNhat:Date.now(),lichSu:[...(i.lichSu||[]),{tt:to,luc:Date.now(),boi:S.me||'',ghiChu:note}]});toast('Đã chuyển: '+TT[to][0])}catch(e){fail(e)}}
+
+/* form */
+const form=$('#f');
+function fillForm(i){form.reset();$('#fTitle').textContent=i?'Cập nhật '+i.ma:'Nộp học liệu mới';$('#cancelEdit').hidden=!i;
+  if(i)for(const el of form.elements){if(!el.name||el.name==='act')continue;const v=i[el.name];el.value=Array.isArray(v)?v.join(', '):(v??'')}}
+form.addEventListener('submit',async e=>{e.preventDefault();if(!S.write){toast('Bạn chưa có quyền nộp.');return}
+  const act=e.submitter?.value||'luu',fd=Object.fromEntries(new FormData(form));delete fd.act;
+  if(!fd.tieuDe?.trim()){toast('Cần nhập nhan đề.');form.tieuDe.focus();return}
+  const old=S.items.find(x=>x.id===S.edit),now=Date.now();
+  const it={...(old?clean(old):{id:'hl-'+now.toString(36)+Math.random().toString(36).slice(2,6),ma:nextMa(),taoLuc:now,nguoiNop:S.me||'',trangThai:'nhap',lichSu:[{tt:'nhap',luc:now,boi:S.me||'',ghiChu:'Tạo hồ sơ'}]}),
+    ...fd,tieuDe:fd.tieuDe.trim(),nam:fd.nam?+fd.nam:'',tuKhoa:(fd.tuKhoa||'').split(',').map(s=>s.trim()).filter(Boolean),capNhat:now};
+  if(act==='gui'&&['nhap','cansua'].includes(it.trangThai)){it.trangThai='cho';it.lichSu=[...it.lichSu,{tt:'cho',luc:now,boi:S.me||'',ghiChu:old?.trangThai==='cansua'?'Nộp lại sau chỉnh sửa':'Gửi thẩm định'}]}
+  try{await save(it);toast(act==='gui'?'Đã gửi thẩm định '+it.ma:'Đã lưu '+it.ma);S.edit=null;fillForm(null);location.hash='kho';openDetail(it.id)}catch(err){fail(err)}});
+$('#cancelEdit').addEventListener('click',()=>{S.edit=null;fillForm(null)});
+function applyRO(){$('#roNote').hidden=S.write;for(const b of form.querySelectorAll('button[name=act]'))b.disabled=!S.write}
+
+/* csv */
+const COLS=[['ma','Mã'],['tieuDe','Nhan đề'],['tacGia','Tác giả'],['donVi','Đơn vị'],['loai','Loại'],['linhVuc','Lĩnh vực'],['nam','Năm'],['ngonNgu','Ngôn ngữ'],['giayPhep','Giấy phép'],['truyCap','Truy cập'],['dinhDang','Định dạng'],['kenh','Kênh'],['capDT','Cấp đề tài'],['maDT','Mã đề tài'],['isbn','ISBN/QĐ'],['opac','Ký hiệu kho/WebOPAC'],['doi','DOI'],['lienKet','Liên kết'],['tuKhoa','Từ khóa'],['tomTat','Tóm tắt'],['trangThai','Trạng thái'],['capNhat','Cập nhật']];
+function csv(){const val=(i,k)=>k==='loai'?LMAP[i.loai]?.[1]:k==='trangThai'?TT[i.trangThai]?.[0]:k==='capNhat'?fmt(i.capNhat):Array.isArray(i[k])?i[k].join('; '):i[k];
+  return '﻿'+[COLS.map(c=>c[1]),...filtered().map(i=>COLS.map(c=>val(i,c[0])))].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n')}
+$('#csvBtn').addEventListener('click',async()=>{const data=csv();
+  if(S.dl){try{await S.dl.save({filename:'hoc-lieu-mo-dhh.csv',data});return}catch(e){if(e?.code==='declined'||e?.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(data);toast('Đã sao chép CSV – dán vào Excel/Sheets.')}catch{toast('Trình duyệt chặn sao chép.')}});
+
+/* nhập hàng loạt */
+const LANG={vie:'Tiếng Việt',vi:'Tiếng Việt',eng:'Tiếng Anh',en:'Tiếng Anh'};
+const LOAI_BY_NAME=Object.fromEntries(LOAI.map(l=>[norm(l[1]),l[0]]));const TT_BY_NAME=Object.fromEntries(ORDER.map(k=>[norm(TT[k][0]),k]));
+function parseCSV(t){const rows=[];let row=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}const h=rows.shift()||[];const key=Object.fromEntries(COLS.map(c=>[norm(c[1]),c[0]]));
+  return rows.filter(r=>r.some(Boolean)).map(r=>{const o={};h.forEach((c,i)=>{const k=key[norm(c)];if(k)o[k]=r[i]});return o})}
+const str=(v,n)=>String(v??'').trim().slice(0,n);
+function toItem(r){
+  if(r.aid&&r.j){const p=String(r.j).replace(/^hujos-/,'');return {id:`jos-${p}-${String(r.aid).replace(/[^\w-]/g,'')}`,nguonId:`${r.j}:${r.aid}`,tieuDe:str(r.t,300),tacGia:str(r.a,300),donVi:'Tạp chí Khoa học Đại học Huế (HU JOS)',loai:'bai-bao',kenh:'Tạp chí Khoa học Đại học Huế (HU JOS)',
+    linhVuc:str(r.cs,160),nam:/^\d{4}$/.test(r.y)?+r.y:'',ngonNgu:LANG[r.l]||str(r.l,40)||'',giayPhep:str(r.gp,40),truyCap:'Công khai',dinhDang:'PDF',isbn:'',opac:'',doi:str(r.doi,120),lienKet:/^https?:\/\//.test(r.u||'')?str(r.u,400):'',
+    tuKhoa:(Array.isArray(r.k)?r.k:[]).map(x=>str(x,60)).filter(Boolean).slice(0,10),tomTat:str(r.d,3000),trichDan:str(r.s,200)}}
+  const it={};for(const [k] of COLS)if(k in r&&!['ma','trangThai','capNhat'].includes(k))it[k]=k==='tuKhoa'?(Array.isArray(r[k])?r[k]:String(r[k]||'').split(/[;,]/)).map(x=>str(x,60)).filter(Boolean):str(r[k],k==='tomTat'?3000:400);
+  if(it.loai&&!LMAP[it.loai])it.loai=LOAI_BY_NAME[norm(it.loai)]||'khac';if(it.nam)it.nam=+String(it.nam).replace(/\D/g,'')||'';
+  if(!it.tieuDe)return null;const src=r.ma||r.id||(it.doi?'doi:'+it.doi:norm(it.tieuDe+'|'+(it.tacGia||'')+'|'+(it.nam||'')));
+  it.nguonId=String(src);it.id='nhap-'+norm(src).replace(/[^a-z0-9]+/g,'-').slice(0,80);it.ttNguon=r.trangThai?TT_BY_NAME[norm(r.trangThai)]:undefined;return it}
+let IMP=null,impStop=false;
+$('#impBtn').addEventListener('click',e=>{const p=$('#imp');p.hidden=!p.hidden;e.target.setAttribute('aria-expanded',String(!p.hidden))});
+$('#impFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)loadImp(await f.text(),/\.csv$/i.test(f.name))});
+$('#impPaste').addEventListener('input',e=>{const t=e.target.value.trim();if(t.length>20){loadImp(t,!/^[\[{]/.test(t));e.target.value=''}});
+function loadImp(t,isCsv){IMP=null;$('#impGo').disabled=true;
+  try{let rows=isCsv?parseCSV(t):JSON.parse(t);if(!Array.isArray(rows))rows=rows.items||rows.records||[];
+    const items=rows.map(toItem).filter(Boolean);const ids=new Set(S.items.map(i=>i.id));const neu=items.filter(i=>!ids.has(i.id)).length;
+    IMP=items;$('#impMsg').textContent=`Đọc được ${nf(items.length)} bản ghi hợp lệ trong ${nf(rows.length)} dòng: ${nf(neu)} bản ghi mới, ${nf(items.length-neu)} đã có sẽ được cập nhật siêu dữ liệu.`;$('#impGo').disabled=!items.length}
+  catch(err){$('#impMsg').textContent='Không đọc được dữ liệu: '+err.message}}
+$('#impStop').addEventListener('click',()=>{impStop=true});
+$('#impGo').addEventListener('click',async()=>{if(!IMP||!IMP.length)return;impStop=false;const tt=$('#impTt').value,bar=$('#impBar'),fill=bar.firstElementChild;
+  $('#impGo').disabled=true;$('#impStop').hidden=false;bar.hidden=false;const y=new Date().getFullYear();let seq=+(nextMa().split('-')[2])-1,ok=0,fail=0;
+  for(let n=0;n<IMP.length&&!impStop;n++){const src=IMP[n],old=S.items.find(i=>i.id===src.id),now=Date.now();const {ttNguon,...meta}=src;let it;
+    if(old)it={...clean(old),...meta,capNhat:now};
+    else{const t0=ttNguon||tt;it={...meta,ma:`HLM-${y}-${String(++seq).padStart(4,'0')}`,taoLuc:now,capNhat:now,nguoiNop:S.me||'',trangThai:t0,
+      lichSu:[{tt:'nhap',luc:now,boi:S.me||'',ghiChu:'Nhập hàng loạt'+(meta.kenh?' từ '+meta.kenh:'')},...(t0!=='nhap'?[{tt:t0,luc:now,boi:S.me||'',ghiChu:meta.kenh?.includes('HU JOS')?'Đã phản biện tại nguồn (HU JOS), giấy phép '+meta.giayPhep:''}]:[])]}}
+    for(let k=0;k<5;k++){try{await save(it);ok++;break}catch(e){if(e?.code==='resource_exhausted'||e?.code==='unavailable'){await new Promise(r=>setTimeout(r,1500*(k+1)));continue}fail++;if(e?.code==='invalid_argument'||e?.code==='quota_exceeded'){impStop=true;fail_(e)}break}}
+    fill.style.width=((n+1)/IMP.length*100)+'%';$('#impMsg').textContent=`Đang nhập ${nf(n+1)} / ${nf(IMP.length)} · thành công ${nf(ok)}${fail?' · lỗi '+nf(fail):''}`}
+  $('#impStop').hidden=true;$('#impGo').disabled=false;$('#impMsg').textContent=`${impStop?'Đã dừng':'Hoàn tất'}: nhập thành công ${nf(ok)} bản ghi${fail?', lỗi '+nf(fail):''}.`;toast('Nhập xong '+nf(ok)+' bản ghi')});
+function fail_(e){fail(e)}
+
+/* events */
+for(const [id,k] of [['#fq','q'],['#floai','loai'],['#fdv','dv'],['#ftt','tt'],['#fgp','gp'],['#fkenh','kenh']])$(id).addEventListener('input',e=>{F[k]=e.target.value;S.lim=100;renderKho()});
+$('#moreBtn').addEventListener('click',()=>{S.lim+=100;renderKho()});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openDetail(o.dataset.open);return}
+  const m=e.target.closest('[data-move]');if(m){move(S.sel,m.dataset.move);return}
+  if(e.target.id==='dClose'||e.target.id==='scrim'){closeDetail();return}
+  if(e.target.id==='dEdit'){S.edit=S.sel;fillForm(S.items.find(x=>x.id===S.sel));closeDetail();location.hash='nop';return}
+  if(e.target.id==='dDel'){const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bấm lần nữa để xóa vĩnh viễn';return}
+    const id=S.sel;closeDetail();removeItem(id).then(()=>toast('Đã xóa.'),fail)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sel)closeDetail()});
+const VIEWS=['tong-quan','kho','nop','duyet','huong-dan'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'tong-quan';$$('.view').forEach(s=>s.hidden=s.id!==v);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(v==='tong-quan')requestAnimationFrame(()=>{drawShelf();drawJos()})}
+addEventListener('hashchange',route);
+
+/* HU JOS dashboard (dữ liệu tại db: nguon/hujos) */
+const JC={'hujos-ns':'#2f74c0','hujos-tt':'#2a9d8f','hujos-ard':'#7bae3f','hujos-ese':'#8e4fa6','hujos-ed':'#f2b632','hujos-ssh':'#d9693a'};
+const nf=n=>Number(n||0).toLocaleString('vi-VN');let JOS=null;const jy=$('#josYear');
+function renderJos(){const b=$('#josBand');if(!JOS||!Array.isArray(JOS.chuyenSan)){b.hidden=true;return}b.hidden=false;
+  const cs=JOS.chuyenSan,tot=cs.reduce((s,c)=>s+(+c.bai||0),0),cc=cs.reduce((s,c)=>s+(+c.cc||0),0),pct=tot?Math.round(cc/tot*1000)/10:0;
+  $('#josTitle').textContent=`HU JOS: ${nf(tot)} bài báo truy cập mở, ${String(pct).replace('.',',')}% có giấy phép Creative Commons`;
+  $('#josSrc').textContent=`Quét toàn bộ siêu dữ liệu qua ${JOS.nguon||'OAI-PMH'} · cập nhật ${JOS.capNhat?new Date(JOS.capNhat).toLocaleDateString('vi-VN'):'—'} · không tính bản ghi đã gỡ.`;
+  $('#josKpi').innerHTML=`<div><b>${nf(tot)}</b><span>Bài báo đang công bố</span></div><div><b>${nf(S.items.filter(i=>i.kenh==='Tạp chí Khoa học Đại học Huế (HU JOS)'&&!i.mau).length)}</b><span>Đã nạp vào kho học liệu mở (trên ${nf(cc)} bài CC)</span></div><div><b>${nf(cc)}</b><span>Có giấy phép CC (${String(pct).replace('.',',')}%)</span></div><div><b>${nf(tot-cc)}</b><span>Đọc miễn phí, chưa gắn giấy phép mở</span></div>`;
+  $('#josCs').innerHTML=cs.slice().sort((a,b)=>b.bai-a.bai).map(c=>{const p=c.bai?c.cc/c.bai*100:0;return `<div class="csr"><div><span>${esc(c.ten)}</span><b>${nf(c.cc)} / ${nf(c.bai)}</b></div><div class="stk" title="${esc(Object.entries(c.giayPhep||{}).map(([k,v])=>k+': '+v).join(', '))}"><i style="width:${p}%;background:#2e9d6a"></i><i style="width:${100-p}%;background:#9aa3b5"></i></div></div>`}).join('');
+  $('#josLeg').innerHTML=cs.map(c=>`<span><i style="background:${JC[c.path]||'#888'}"></i>${esc(c.ten)}</span>`).join('');
+  const cc2=cs.filter(c=>c.cc/c.bai>=.5).map(c=>c.ten),no=cs.filter(c=>!c.cc).map(c=>c.ten);
+  $('#josNote').innerHTML=`Cả ${nf(cs.length)} chuyên san tuyên bố truy cập mở: người đọc xem toàn văn miễn phí. Mới ${String(pct).replace('.',',')}% bài ghi rõ giấy phép CC trong siêu dữ liệu, chủ yếu ở ${esc(cc2.join(', '))}. ${no.length?esc(no.join(' và '))+' chưa có bài nào gắn CC: đây là ưu tiên khi đề xuất Tòa soạn chuẩn hóa giấy phép trước khi đưa vào kho học liệu mở.':''}`;
+  drawJos()}
+function drawJos(){if(!JOS)return;const W=jy.clientWidth,H=jy.clientHeight;if(!W||!H)return;const cs=JOS.chuyenSan;
+  const ys=[...new Set(cs.flatMap(c=>Object.keys(c.theoNam||{})).filter(y=>/^\d{4}$/.test(y)))].sort();if(!ys.length){jy.innerHTML='';return}
+  const tot=y=>cs.reduce((s,c)=>s+(+(c.theoNam||{})[y]||0),0),max=Math.max(...ys.map(tot)),top=Math.ceil(max/100)*100||100;
+  const L=36,R=8,T=12,B=26,pw=W-L-R,ph=H-T-B,bw=pw/ys.length,gap=Math.max(2,bw*.18),narrow=W<520;
+  let g='';for(let k=0;k<=4;k++){const v=top*k/4,y=T+ph-ph*v/top;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".12"/><text class="ax" x="${L-6}" y="${y+4}" text-anchor="end">${v}</text>`}
+  ys.forEach((y,i)=>{let acc=0;const x=L+i*bw+gap/2,w=bw-gap;for(const c of cs){const v=+(c.theoNam||{})[y]||0;if(!v)continue;const h=ph*v/top;g+=`<rect x="${x}" y="${T+ph-ph*acc/top-h}" width="${w}" height="${h}" fill="${JC[c.path]||'#888'}"><title>${esc(c.ten)} – ${y}: ${v} bài</title></rect>`;acc+=v}
+    if(!narrow||(ys.length-1-i)%3===0)g+=`<text class="ax" x="${x+w/2}" y="${H-8}" text-anchor="middle">${narrow?"'"+y.slice(2):y}</text>`});
+  jy.style.color='var(--ink)';jy.innerHTML=g}
+const ro2=new ResizeObserver(drawJos);ro2.observe(jy);
+
+/* Kho tài liệu Trung tâm Học liệu số (db: nguon/lrc) */
+let LRC=null;
+function renderLrc(){const b=$('#lrcBand');if(!LRC||!Array.isArray(LRC.loai)){b.hidden=true;return}b.hidden=false;
+  const L=LRC.loai,maxT=Math.max(...L.map(x=>+x.nhanDe||0)),lv=L.find(x=>/luận văn/i.test(x.ten)),jos=S.items.filter(i=>i.kenh==='Tạp chí Khoa học Đại học Huế (HU JOS)'&&!i.mau).length,lvKho=S.items.filter(i=>i.loai==='luan-van'&&!i.mau).length;
+  $('#lrcTitle').textContent=`Kho tài liệu Trung tâm Học liệu số: ${nf(LRC.tongNhanDe)} nhan đề, ${nf(LRC.tongBan)} bản`;
+  $('#lrcSrc').textContent=`Theo ${LRC.nguon||'website Trung tâm'} · cập nhật ${LRC.capNhat?new Date(LRC.capNhat).toLocaleDateString('vi-VN'):'—'}.`;
+  $('#lrcKpi').innerHTML=`<div><b>${nf(LRC.tongNhanDe)}</b><span>Tổng nhan đề trong kho</span></div><div><b>${nf(LRC.tongBan)}</b><span>Tổng số bản</span></div><div><b>${nf(lv?.nhanDe)}</b><span>Nhan đề luận văn – nguồn nội sinh lớn nhất</span></div><div><b>${nf((LRC.dienTu||[]).reduce((s,x)=>s+(+x.so||0),0))}</b><span>Nguồn tài liệu điện tử</span></div>`;
+  $('#lrcRows').innerHTML=L.map(x=>`<tr><td>${esc(x.ten)}</td><td class="n" style="text-align:right">${nf(x.nhanDe)}</td><td class="n" style="text-align:right">${nf(x.ban)}${x.donViBan?' '+esc(x.donViBan):''}</td><td><span class="bt" style="display:block"><i style="width:${x.nhanDe/maxT*100}%;background:${/luận văn/i.test(x.ten)?'var(--sun)':'var(--blue)'}"></i></span></td></tr>`).join('');
+  $('#lrcE').innerHTML=(LRC.dienTu||[]).map(x=>`<div class="bar"><span class="bl">${esc(x.ten)}</span><span class="bt"><i style="width:${x.so/Math.max(...LRC.dienTu.map(y=>+y.so||1))*100}%;background:var(--blue)"></i></span><b>${nf(x.so)}</b></div>`).join('')+(LRC.boSuuTap?`<p class="meta" style="margin-top:8px">Bộ sưu tập số: ${esc(LRC.boSuuTap)}</p>`:'');
+  $('#lrcNote').innerHTML=`${nf(lv?.nhanDe)} nhan đề luận văn đang ở dạng in, kho học liệu mở mới có ${nf(lvKho)} bản số. Cùng với ${nf(jos)} bài báo HU JOS đã nạp, đây là hai nguồn nội sinh lớn nhất cho đợt thí điểm.${LRC.ghiChu?' '+esc(LRC.ghiChu):''}`}
+
+/* Nhiệm vụ KH&CN (db: nguon/khcn) */
+let KHCN=null;
+function renderKhcn(){const b=$('#khcnBand');if(!KHCN||!Array.isArray(KHCN.nhiemVu)){b.hidden=true;return}b.hidden=false;
+  const nv=KHCN.nhiemVu,max=Math.max(1,...nv.flatMap(x=>[+x.n2026||0,+x.n2027||0])),t26=nv.reduce((s,x)=>s+(+x.n2026||0),0),t27=nv.reduce((s,x)=>s+(+x.n2027||0),0);
+  const kho=S.items.filter(i=>i.loai==='bao-cao-dt'&&!i.mau).length;
+  $('#khcnTitle').textContent=`Nhiệm vụ KH&CN Đại học Huế: ${nf(t26)} đề tài, dự án triển khai từ 2026; ${nf(t27)} theo kế hoạch 2027`;
+  $('#khcnSrc').textContent=`Theo ${KHCN.nguon||'báo cáo KH&CN'} · cập nhật ${KHCN.capNhat?new Date(KHCN.capNhat).toLocaleDateString('vi-VN'):'—'}.`;
+  $('#khcnKpi').innerHTML=(KHCN.kpi||[]).map(k=>`<div><b>${nf(k.so)}</b><span>${esc(k.nhan)}</span></div>`).join('');
+  $('#khcnBars').innerHTML=nv.map(x=>`<div class="csr"><div><span>${esc(x.ten)}</span><b>${nf(x.n2026)} → ${nf(x.n2027)}</b></div><div class="stk" style="background:none;height:auto;display:grid;gap:3px"><i style="height:9px;border-radius:5px;width:${(+x.n2026||0)/max*100}%;background:var(--blue);opacity:${+x.n2026?.45:0}"></i><i style="height:9px;border-radius:5px;width:${(+x.n2027||0)/max*100}%;background:var(--blue);opacity:${+x.n2027?1:0}"></i></div></div>`).join('');
+  $('#khcnCt').innerHTML=(KHCN.chiTieu||[]).map(c=>`<tr><td>${esc(c.ten)}</td><td class="n" style="text-align:right;font-weight:600">${esc(c.muc)}</td></tr>`).join('');
+  $('#khcnNote').innerHTML=`Mỗi năm Đại học Huế giao khoảng ${nf(t26)} đề tài, dự án cấp Bộ và cấp Đại học Huế; báo cáo tổng kết của các đề tài này là nguồn học liệu nội sinh định kỳ. Kho học liệu mở hiện có ${nf(kho)} báo cáo đề tài.${KHCN.ghiChu?' '+esc(KHCN.ghiChu):''}`}
+
+function renderAll(){renderStats();renderKho();renderBoard();renderDetail();renderLrc();renderKhcn();renderJos()}
+let rq=0;function schedule(){if(rq)return;rq=setTimeout(()=>{rq=0;renderAll();resolveNames()},250)}
+async function resolveNames(){if(!S.user?.profiles)return;const ids=[...new Set(S.items.flatMap(i=>[i.nguoiNop,...(i.lichSu||[]).map(h=>h.boi)]).filter(x=>x&&x!==S.me))];if(!ids.length)return;
+  try{const ps=await S.user.profiles(ids);let ch=false;for(const id of ids){const n=ps?.[id]?.name||'';if(n&&S.names[id]!==n){S.names[id]=n;ch=true}}if(ch)renderAll()}catch{}}
+
+async function init(){route();renderAll();applyRO();
+  const use=window.claude?.use;
+  if(!use){try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+    S.items=d.items||[];KHCN=d.nguon?.khcn||null;LRC=d.nguon?.lrc||null;JOS=d.nguon?.hujos||null;S.write=false;S.admin=false;S.live=true;
+    $('#roNote').textContent='Đây là bản công khai chỉ đọc. Để nộp học liệu, vui lòng liên hệ Trung tâm Học liệu số – Viện Chuyển đổi số và Học liệu.';
+    applyRO();renderAll();setMode('live','Bản công khai chỉ đọc · dữ liệu cập nhật '+new Date(d.chupLuc).toLocaleDateString('vi-VN'))}
+    catch{setMode('local','Chế độ xem thử – dữ liệu chỉ lưu tạm trên trang này')}return}
+  try{S.user=await use('user')}catch{}
+  if(S.user){S.admin=!!((await S.user.canEdit?.())||(await S.user.isOwner?.()));const w=await S.user.can?.('data.write');S.write=w??true;S.me=await S.user.id?.()||null}
+  try{S.dl=await use('downloads')}catch{}
+  try{S.db=await use('db')}catch{}
+  applyRO();$('#impBtn').hidden=!S.admin;
+  if(!S.db){$('#impBtn').hidden=false;setMode('local','Chế độ xem thử – đăng nhập để dùng kho dữ liệu chung');return}
+  S.live=true;S.col=S.db.collection('items');
+  const timer=setTimeout(()=>setMode('local','Chưa kết nối được kho dữ liệu, đang thử lại…'),10000);
+  S.db.doc('nguon/khcn').onSnapshot(d=>{KHCN=d.exists?d.data():null;renderKhcn()},e=>console.warn(e));
+  S.db.doc('nguon/lrc').onSnapshot(d=>{LRC=d.exists?d.data():null;renderLrc()},e=>console.warn(e));
+  S.db.doc('nguon/hujos').onSnapshot(d=>{JOS=d.exists?d.data():null;renderJos()},e=>console.warn(e));
+  S.col.onSnapshot(snap=>{S.items=snap.docs.map(d=>({...d.data(),id:d.id}));schedule();
+    if(!snap.metadata.fromCache){clearTimeout(timer);setMode('live',`Đồng bộ trực tuyến${S.admin?' · quyền Biên tập':S.write?' · quyền Đóng góp':' · quyền Xem'}`)}},
+    e=>{clearTimeout(timer);setMode('local','Mất kết nối kho dữ liệu');console.warn(e)})}
+init();
+}
+</script>
+</body>
+</html>
